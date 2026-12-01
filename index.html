@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог товаров</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Каталог товаров</h1>
+    <form id="search-form">
+      <label for="search">Поиск по названию</label>
+      <input id="search" type="search" placeholder="Например, phone">
+      <button type="submit">Найти</button>
+    </form>
+    <div class="filters">
+      <label>Категория <select id="category"><option value="">Все</option></select></label>
+      <label>Сортировка
+        <select id="sort">
+          <option value="">Без сортировки</option>
+          <option value="price-asc">Цена по возрастанию</option>
+          <option value="price-desc">Цена по убыванию</option>
+          <option value="rating-asc">Рейтинг по возрастанию</option>
+          <option value="rating-desc">Рейтинг по убыванию</option>
+        </select>
+      </label>
+      <label><input id="only-favorites" type="checkbox"> Только избранное</label>
+      <button id="reset" type="button">Сбросить фильтры</button>
+    </div>
+    <p id="category-error" class="error" role="alert"></p>
+    <button id="retry-categories" type="button" hidden>Повторить загрузку категорий</button>
+    <p id="loading" role="status" hidden>Загрузка...</p>
+    <p id="load-error" class="error" role="alert"></p>
+    <button id="retry-load" type="button" hidden>Повторить</button>
+    <p id="empty" hidden>Ничего не найдено</p>
+    <div id="list"></div>
+    <button id="more" type="button" hidden>Загрузить ещё</button>
+
+    <h2>Добавить товар</h2>
+    <form id="add-form" novalidate>
+      <label for="title">Название</label>
+      <input id="title" name="title" required aria-describedby="title-error">
+      <p id="title-error" class="error"></p>
+      <label for="price">Цена ($)</label>
+      <input id="price" name="price" type="number" step="any" required aria-describedby="price-error">
+      <p id="price-error" class="error"></p>
+      <label for="add-category">Категория</label>
+      <select id="add-category" name="category" required><option value="">Выберите категорию</option></select>
+      <p id="add-category-error" class="error"></p>
+      <label for="description">Описание</label>
+      <textarea id="description" name="description" rows="3" required aria-describedby="description-error"></textarea>
+      <p id="description-error" class="error"></p>
+      <button id="add" type="submit">Добавить</button>
+      <p id="form-error" class="error" role="alert"></p>
+      <button id="retry-add" type="button" hidden>Повторить</button>
+      <p id="form-status" role="status"></p>
+    </form>
+  </main>
+</body>
+</html>
